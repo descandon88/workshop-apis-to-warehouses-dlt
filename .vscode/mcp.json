@@ -1,0 +1,22 @@
+{
+	"servers": {
+		"dlt": {
+			"command": "uv",
+			"args": [
+				"run",
+				"--with",
+				"dlt[duckdb]",
+				"--with",
+				"dlt-mcp[search]",
+				"--with",
+				"pandas",
+				"python",
+				"-m",
+				"dlt_mcp"
+			]
+
+		}
+
+	}
+
+}

@@ -1,0 +1,10 @@
+dlt[duckdb]>=1.23.0
+dlt[workspace]
+pandas
+duckdb
+numpy
+ibis
+ibis-framework[duckdb]
+requests
+fastmcp[tasks]
+cyclopts>=5.0.0a1
