@@ -1,68 +1,24 @@
-# Taxi Pipeline — Dataset Overview & Key Metrics
+# 🚀 APIs to Warehouses with dlt
 
-## 1. Dataset Date Range
+This repository contains my implementation of the **"From APIs to Warehouses" workshop**, where I built a complete **data ingestion pipeline** that extracts data from a REST API and loads it into an analytical database using **dlt (data load tool)**.
 
-**Question:**  
-What is the start date and end date of the `taxi_pipeline.duckdb` dataset?
-
-### Source
-
-- **Database:** `taxi_pipeline.duckdb`
-- **Table:** `trips`
-
-### Dataset Coverage
-
-| Metric                      | Timestamp            |
-| --------------------------- | -------------------- |
-| **Start date (min pickup)** | 2009-06-01T11:33:00Z |
-| **End date (max pickup)**   | 2009-06-30T23:58:00Z |
-
-### Summary
-
-📅 The taxi trips dataset spans **June 2009**, from **June 1, 2009** to **June 30, 2009**.
+The goal of this project is to demonstrate how to build a **modern data ingestion workflow** using Python and open-source data engineering tools.
 
 ---
 
-# 2. Proportion of Trips Paid with Credit Card
+# 🧠 Project Overview
 
-**Question:**  
-What proportion of trips are paid with a credit card?
+In this project I implemented a pipeline that:
 
-### Payment Type Distribution (`trips` table)
+1. Extracts data from a REST API
+2. Normalizes and structures the data
+3. Loads the data into a local analytical database
+4. Creates a reproducible data ingestion workflow
 
-| Payment Type | Number of Trips |
-| ------------ | --------------- |
-| CASH         | 7,235           |
-| Credit       | 2,666           |
-| Cash         | 97              |
-| Dispute      | 1               |
-| No Charge    | 1               |
-
-### Calculation
-
-Assuming **Credit** corresponds to **credit card payments**:
-
-### Result
-
-💳 **Approximately 26.7% of trips were paid with a credit card.**
+The pipeline uses **dlt**, a Python library that simplifies loading data from APIs and other sources into analytics destinations by automatically handling schema inference, normalization, and loading. :contentReference[oaicite:3]{index=3}
 
 ---
 
-# 3. Total Tips Collected
+# 🏗️ Architecture
 
-### Executed MCP Tool
-
-`execute_sql_query`
-
-### Query Input
-
-```json
-{
-  "pipeline_name": "taxi_pipeline",
-  "sql_select_query": "SELECT SUM(tip_amt) AS total_tips FROM trips;"
-}
-```
-
-### Result
-
-💰 Total tips collected across all trips: $6,063.41
+The pipeline follows a simple **EL (Extract → Load)** pattern:
